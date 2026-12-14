@@ -67,18 +67,21 @@ pub async fn get_credentials(explicit_token: Option<&str>) -> Result<String, Aut
 }
 
 async fn get_adc_credentials() -> Result<String, AuthError> {
-  let provider = gcp_auth::provider()
-    .await
-    .map_err(|e| AuthError::Authentication(format!("ADC provider initialization failed: {e}")))?;
+  let credentials = google_cloud_auth::credentials::Builder::default()
+    .with_scopes([CLOUD_PLATFORM_SCOPE])
+    .build_access_token_credentials()
+    .map_err(|e| {
+      AuthError::Authentication(format!("ADC credentials initialization failed: {e}"))
+    })?;
 
-  let token = provider
-    .token(&[CLOUD_PLATFORM_SCOPE])
+  let token = credentials
+    .access_token()
     .await
-    .map_err(|e| AuthError::Authentication(format!("ADC token acquisition failed: {e}")))?;
+    .map_err(|e| AuthError::Authentication(format!("ADC token acquisition failed: {e}")))?
+    .token;
 
-  let token_str = token.as_str().to_string();
-  validate_token(&token_str)?;
-  Ok(token_str)
+  validate_token(&token)?;
+  Ok(token)
 }
 
 fn get_gcloud_credentials() -> Result<String, AuthError> {
