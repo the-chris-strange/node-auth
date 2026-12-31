@@ -43,7 +43,7 @@ path = "src/bin/node_auth_token.rs"
 clap = { version = "4.5", features = [ "derive", "env" ], optional = true }
 colored = { version = "3.1", optional = true }
 dirs = "7.0"
-gcp_auth = "0.12"
+gcp_auth = "0.13"
 log = "0.4"
 regex = "1.10"
 serde_json = "1.0"
@@ -55,7 +55,7 @@ url = "2.5"
 yaml-edit = "0.3.2"
 
 [target.'cfg(windows)'.dependencies]
-windows-sys = { version = "0.61", features = [
+windows-sys = { version = "0.101", features = [
   "Win32_Foundation",
   "Win32_Security",
   "Win32_Security_Authorization",
